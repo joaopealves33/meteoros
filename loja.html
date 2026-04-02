@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja do Mercado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: radial-gradient(circle at top, #190061 0%, #091a4a 100%); color: #e1e8ff; }
+        main { max-width: 840px; margin: 0 auto; padding: 4rem 1.2rem; }
+        .card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 1.25rem; padding: 1.5rem; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1 class="text-5xl font-black mb-4 text-white">🧙‍♂️ Loja do Mercado</h1>
+        <p class="text-blue-200 mb-6">Bem-vindo à loja! Aqui você pode comprar itens com suas moedas de ouro.</p>
+
+        <div class="card">
+            <h2 class="text-2xl font-bold mb-3">Itens Disponíveis</h2>
+            <ul id="itens-lista" class="list-disc ml-5 text-gray-200"></ul>
+            <button id="comprar-btn" class="btn btn-primary mt-6 px-6 py-3">Comprar Item</button>
+        </div>
+
+        <div class="card mt-6">
+            <h2 class="text-2xl font-bold mb-3">Seu Status</h2>
+            <p id="status" class="text-gray-200"></p>
+        </div>
+
+        <a href="index.html" class="btn btn-primary mt-6 px-6 py-3 inline-block">Voltar</a>
+    </main>
+
+    <script>
+        let ouro = 500;
+        let mochila = [];
+        let itensLoja = ["Poção de Vida🫙", "Espada de Aço ⚔️", "Escudo de Carvalho🛡️"];
+        let precosLoja = [100, 400, 250];
+
+        const itensLista = document.getElementById('itens-lista');
+        const statusDiv = document.getElementById('status');
+        const comprarBtn = document.getElementById('comprar-btn');
+
+        function atualizarDisplay() {
+            itensLista.innerHTML = '';
+            itensLoja.forEach((item, i) => {
+                const li = document.createElement('li');
+                li.textContent = `${item} - ${precosLoja[i]} moedas`;
+                itensLista.appendChild(li);
+            });
+
+            statusDiv.textContent = `💰 Saldo: ${ouro} moedas de ouro\n🎒 Mochila: ${mochila.length > 0 ? mochila.join(', ') + ` (${mochila.length} itens)` : 'Vazia'}`;
+        }
+
+        function comprar() {
+            let opcoes = itensLoja.map((item, i) => `${i + 1}. ${item} (${precosLoja[i]} moedas)`).join('\n');
+            opcoes += '\n0. Cancelar';
+            let escolha = parseInt(prompt("O que deseja comprar?\n" + opcoes));
+            if (escolha === 0) {
+                alert("🧙‍♂️ Mercado: Volte sempre!");
+                return;
+            }
+            escolha -= 1;
+            if (escolha < 0 || escolha >= itensLoja.length) {
+                alert("Escolha inválida!");
+                return;
+            }
+            let precoDoItem = precosLoja[escolha];
+            let nomeDoItem = itensLoja[escolha];
+            if (ouro >= precoDoItem) {
+                ouro -= precoDoItem;
+                mochila.push(nomeDoItem);
+                alert(`✅ Compra realizada! Você comprou ${nomeDoItem}.`);
+            } else {
+                alert("❌ Não tem dinheiro suficiente!");
+            }
+            atualizarDisplay();
+        }
+
+        comprarBtn.addEventListener('click', comprar);
+        atualizarDisplay();
+    </script>
+</body>
+</html></content>
+<parameter name="filePath">c:\Users\machado.6973\Desktop\meteoros\loja.html

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria - Exploração Espacial: Meteoros</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- project styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .space-gradient {
+            background: radial-gradient(circle at center, #1a202c 0%, #050507 100%);
+        }
+
+        .shooting-star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            opacity: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes shoot {
+            0% { transform: translateX(0) translateY(0); opacity: 1; }
+            100% { transform: translateX(-500px) translateY(500px); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="space-gradient">
+
+    <!-- Fundo de Estrelas Animado -->
+    <div id="stars-container"></div>
+
+    <!-- Navegação básica entre páginas -->
+    <nav>
+        <div class="logo cursor-pointer" onclick="window.location.href='index.html'" aria-label="Voltar ao início">Meteoros</div>
+        <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-label="Abrir menu">
+            ☰
+        </button>
+        <div class="nav-links" id="nav-links">
+            <a class="text-gray-400 hover:text-blue-500" href="index.html">Início</a>
+            <a class="text-gray-400 hover:text-blue-500" href="gallery.html" aria-current="page">Galeria</a>
+            <button id="audio-toggle" class="text-gray-400 hover:text-blue-500 ml-4" aria-pressed="false" type="button">Som: Pausado</button>
+        </div>
+    </nav>
+
+    <main class="relative z-10 max-w-6xl mx-auto px-6 py-20">
+        <section id="gallery" class="page-section active">
+            <h2 class="text-4xl font-bold text-center mb-12">Guia de Observação de Meteoros</h2>
+            <p class="text-center text-gray-300 mb-8">Aprenda quando e como observar meteoros com sucesso.</p>
+            <div class="text-center mb-10">
+                <a href="meteoros-fotografia.html" class="btn btn-outline py-3 px-6">Guia de Fotografia de Meteoros</a>
+            </div>
+            <div class="gallery-grid">
+                <!-- image cards -->
+                <div class="meteor-card p-4 rounded-2xl">
+                    <div class="image-placeholder mb-6">
+                        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=1200" alt="Meteoro sobre uma cidade à noite">
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-400 mb-2">Céu Urbano</h3>
+                    <p class="text-gray-400 text-sm">Um meteoro brilhante ilumina o horizonte de uma cidade moderna.</p>
+                </div>
+                <div class="meteor-card p-4 rounded-2xl">
+                    <div class="image-placeholder mb-6">
+                        <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&q=80&w=1200" alt="Estrada sombreada por estrelas">
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-400 mb-2">Via Láctea</h3>
+                    <p class="text-gray-400 text-sm">A Via Láctea serve de fundo para este espetacular evento celeste.</p>
+                </div>
+                <div class="meteor-card p-4 rounded-2xl">
+                    <div class="image-placeholder mb-6">
+                        <img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&q=80&w=1200" alt="Meteoro cruzando o céu de montanhas">
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-400 mb-2">Traços de Luz</h3>
+                    <p class="text-gray-400 text-sm">A fricção com a atmosfera aquece o meteoroide, criando o brilho que vemos.</p>
+                </div>
+                <div class="meteor-card p-4 rounded-2xl">
+                    <div class="image-placeholder mb-6">
+                        <img src="https://images.unsplash.com/photo-1543722530-d2c3201371e7?auto=format&fit=crop&q=80&w=1200" alt="Chuva de meteoros no mar">
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-400 mb-2">Chuvas de Meteoros</h3>
+                    <p class="text-gray-400 text-sm">Eventos anuais como as Perseidas ocorrem quando a Terra cruza detritos de cometas.</p>
+                </div>
+                <div class="meteor-card p-4 rounded-2xl">
+                    <div class="image-placeholder mb-6">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&q=80&w=1200" alt="Meteoro sobre floresta">
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-400 mb-2">Floresta Noturna</h3>
+                    <p class="text-gray-400 text-sm">Um meteoro rasga o céu escuro sobre uma densa floresta.</p>
+                </div>
+                <div class="meteor-card p-4 rounded-2xl">
+                    <div class="image-placeholder mb-6">
+                        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&q=80&w=1200" alt="Meteoro sobre deserto">
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-400 mb-2">Deserto Estelar</h3>
+                    <p class="text-gray-400 text-sm">O céu limpo do deserto oferece vistas incríveis de meteoros.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Assets do motor 3D (preciso antes do script.js) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- include app logic -->
+    <script src="script.js"></script>
+
+    <!-- Ambiente sonoro -->
+    <audio id="space-ambient" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById('space-ambient');
+        const audioToggle = document.getElementById('audio-toggle');
+
+        const updateAudioLabel = () => {
+            const paused = audio.paused;
+            audioToggle.textContent = paused ? 'Som: Pausado' : 'Som: Ativo';
+            audioToggle.setAttribute('aria-pressed', String(!paused));
+        };
+
+        audioToggle.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.volume = 0.2;
+                audio.play().catch(() => {});
+            } else {
+                audio.pause();
+            }
+            updateAudioLabel();
+        });
+
+        document.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.volume = 0.2;
+                audio.play().catch(() => {});
+            }
+            updateAudioLabel();
+        }, { once: true });
+
+        updateAudioLabel();
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'm' || event.key === 'M') {
+                audioToggle.click();
+            }
+        });
+
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        if (navToggle && navLinks) {
+            navToggle.addEventListener('click', () => {
+                const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+                navToggle.setAttribute('aria-expanded', String(!expanded));
+                navLinks.classList.toggle('open');
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!navLinks.contains(event.target) && event.target !== navToggle) {
+                    navLinks.classList.remove('open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+    </script>
+
+    <div id="canvas-container" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;"></div>
+
+</body>
+</html>

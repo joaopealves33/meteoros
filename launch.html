@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lançamento - Meteoros</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(circle at center, #0a0a1a 0%, #000 100%);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* O Meteoro */
+        .meteor {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(59,130,246,1) 50%, #fff 100%);
+            transform: rotate(-45deg);
+            filter: drop-shadow(0 0 15px #3b82f6);
+            animation: shoot-meteor 1.5s ease-out forwards;
+        }
+
+        /* Efeito de Impacto (Brilho final) */
+        .impact-flash {
+            position: fixed;
+            inset: 0;
+            background: white;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        @keyframes shoot-meteor {
+            0% { transform: translate(0, 0) rotate(-45deg) scaleX(0.5); opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translate(-150vw, 150vh) rotate(-45deg) scaleX(2); opacity: 0; }
+        }
+
+        @keyframes impact {
+            0% { opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { opacity: 0; }
+        }
+
+        .animate-impact {
+            animation: impact 1s ease-out;
+        }
+
+        .content-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: reveal 0.8s ease-out 1s forwards;
+        }
+
+        @keyframes reveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+        }
+
+        .nav .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .nav-links a {
+            color: #9ca3af;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="logo" onclick="window.location.href='index.html'" aria-label="Voltar ao início">Meteoros</div>
+        <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-label="Abrir menu">☰</button>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Início</a>
+            <a href="gallery.html">Galeria</a>
+            <button id="audio-toggle" class="px-3 py-2 border border-blue-500 text-blue-300 rounded-full hover:bg-blue-500/25" aria-pressed="false" type="button">Som: Pausado</button>
+        </div>
+    </nav>
+
+    <div class="meteor"></div>
+    <div id="flash" class="impact-flash"></div>
+
+    <div class="text-center z-10 content-reveal">
+        <h1 class="text-5xl md:text-7xl font-black text-white mb-4 italic tracking-tighter">
+            MISSÃO <span class="text-blue-500">CONCLUÍDA</span>
+        </h1>
+        <p class="text-blue-200 text-lg mb-8 uppercase tracking-[0.3em]">O objeto entrou na atmosfera com sucesso.</p>
+        
+        <div class="flex gap-4 justify-center">
+            <a href="index.html" class="px-8 py-3 bg-blue-600 text-white rounded-full font-bold hover:bg-blue-400 transition-all">
+                VOLTAR AO INÍCIO
+            </a>
+        </div>
+    </div>
+
+    <audio id="space-ambient" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById('space-ambient');
+        const audioToggle = document.getElementById('audio-toggle');
+
+        const updateAudioLabel = () => {
+            const paused = audio.paused;
+            audioToggle.textContent = paused ? 'Som: Pausado' : 'Som: Ativo';
+            audioToggle.setAttribute('aria-pressed', String(!paused));
+        };
+
+        audioToggle.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.volume = 0.2;
+                audio.play().catch(() => {});
+            } else {
+                audio.pause();
+            }
+            updateAudioLabel();
+        });
+
+        document.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.volume = 0.2;
+                audio.play().catch(() => {});
+            }
+            updateAudioLabel();
+        }, { once: true });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'm' || event.key === 'M') {
+                audioToggle.click();
+            }
+        });
+
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        if (navToggle && navLinks) {
+            navToggle.addEventListener('click', () => {
+                const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+                navToggle.setAttribute('aria-expanded', String(!expanded));
+                navLinks.classList.toggle('open');
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!navLinks.contains(event.target) && event.target !== navToggle) {
+                    navLinks.classList.remove('open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        updateAudioLabel();
+
+        // Trigger do flash de impacto quando o meteoro "passa"
+        const flash = document.getElementById('flash');
+        setTimeout(() => {
+            flash.classList.add('animate-impact');
+        }, 600); // Sincronizado com o meio da animação do meteoro
+    </script>
+</body>
+</html>
